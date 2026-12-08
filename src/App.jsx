@@ -11,13 +11,30 @@ const FACEBOOK_URL = 'https://www.facebook.com/rinkashime.yur1'
 const CURRENT_YEAR = new Date().getFullYear()
 
 // ============================================================================
-// Quick-Edit Featured Work Slot #2 (update when project goes live)
+// Featured Work Projects (add new client sites here)
 // ============================================================================
-const SECOND_PROJECT_TITLE = 'Local Business Landing Page (In Progress)'
-const SECOND_PROJECT_DESCRIPTION =
-  'Single-page storefront for a local shop featuring services, operating hours, location link, and direct Messenger ordering.'
-const SECOND_PROJECT_URL = '' // e.g. 'https://your-project.pages.dev'
-const SECOND_PROJECT_TAGS = ['Static Site', 'Mobile-First', 'Messenger CTA']
+const PROJECTS = [
+  {
+    title: 'Freelance Portfolio & Rate Card',
+    status: 'Live',
+    url: '',
+    previewUrl: 'yuridev.rinkashime.workers.dev',
+    description:
+      'This site — a fast single-page developer portfolio and fixed rate card optimized for mobile browsers and direct Messenger inquiries.',
+    tags: ['Vite', 'Tailwind', 'Static Deploy'],
+    previewVariant: 'portfolio',
+  },
+  {
+    title: 'Kape Distrito — Specialty Coffee',
+    status: 'Live',
+    url: 'https://kape-distrito.rinkashime.workers.dev/',
+    previewUrl: 'kape-distrito.rinkashime.workers.dev',
+    description:
+      'Mobile-first local cafe storefront with category filters, interactive order summary, hours, and direct Messenger ordering.',
+    tags: ['Vite', 'Tailwind', 'Interactive Menu'],
+    previewVariant: 'storefront',
+  },
+]
 
 const PRICING_TIERS = [
   {
@@ -83,7 +100,7 @@ const FAQ_ITEMS = [
   {
     question: 'Do I have to pay monthly for hosting?',
     answer:
-      'No — free static hosting on Cloudflare Pages, Vercel, or GitHub Pages; a custom .com domain is optional and paid directly to a registrar.',
+      'No — free static hosting on Cloudflare Pages/Workers or GitHub Pages; a custom .com domain is optional and paid directly to a registrar.',
   },
   {
     question: 'What do I need to send to get started?',
@@ -216,6 +233,68 @@ function ChevronDownIcon({ className = 'h-4 w-4' }) {
   )
 }
 
+function ProjectPreviewMockup({ variant }) {
+  if (variant === 'portfolio') {
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-[#10b981]" />
+            <span className="h-2 w-12 rounded bg-zinc-700" />
+          </div>
+          <div className="flex gap-1.5">
+            <span className="h-1.5 w-6 rounded bg-zinc-800" />
+            <span className="h-1.5 w-6 rounded bg-zinc-800" />
+          </div>
+        </div>
+        <div className="space-y-1.5 pt-1">
+          <div className="h-2.5 w-3/4 rounded bg-zinc-700" />
+          <div className="h-2 w-1/2 rounded bg-zinc-800" />
+        </div>
+        <div className="grid grid-cols-3 gap-2 pt-1">
+          <div className="rounded border border-[#27272a] bg-[#18181b] p-2">
+            <div className="h-1.5 w-6 rounded bg-zinc-700" />
+            <div className="mt-2 h-2 w-8 rounded bg-zinc-600" />
+          </div>
+          <div className="rounded border border-[#10b981]/50 bg-[#18181b] p-2">
+            <div className="h-1.5 w-8 rounded bg-[#10b981]/70" />
+            <div className="mt-2 h-2 w-9 rounded bg-zinc-300" />
+          </div>
+          <div className="rounded border border-[#27272a] bg-[#18181b] p-2">
+            <div className="h-1.5 w-7 rounded bg-zinc-700" />
+            <div className="mt-2 h-2 w-8 rounded bg-zinc-600" />
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between">
+        <div className="h-2 w-16 rounded bg-zinc-700" />
+        <div className="h-4 w-14 rounded border border-[#10b981]/40 bg-[#10b981]/20" />
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-1.5 rounded border border-[#27272a] bg-[#18181b] p-2">
+          <div className="h-1.5 w-10 rounded bg-zinc-600" />
+          <div className="h-1.5 w-full rounded bg-zinc-800" />
+          <div className="h-1.5 w-2/3 rounded bg-zinc-800" />
+        </div>
+        <div className="space-y-1.5 rounded border border-[#27272a] bg-[#18181b] p-2">
+          <div className="h-1.5 w-12 rounded bg-zinc-600" />
+          <div className="h-1.5 w-full rounded bg-zinc-800" />
+          <div className="h-1.5 w-3/4 rounded bg-zinc-800" />
+        </div>
+      </div>
+      <div className="flex items-center justify-between rounded border border-[#27272a] bg-[#18181b] px-2.5 py-1.5">
+        <span className="h-1.5 w-20 rounded bg-zinc-700" />
+        <span className="h-2.5 w-12 rounded bg-[#10b981]" />
+      </div>
+    </div>
+  )
+}
+
 function BrowserPreview({ url, children }) {
   return (
     <div
@@ -297,10 +376,6 @@ function App() {
     `reveal-section transition-[opacity,transform] duration-500 ease-out ${
       visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
     }`
-
-  const secondPreviewUrl = SECOND_PROJECT_URL
-    ? SECOND_PROJECT_URL.replace(/^https?:\/\//, '')
-    : 'local-shop.pages.dev'
 
   return (
     <div className="min-h-screen bg-[#09090b] text-zinc-100">
@@ -423,133 +498,63 @@ function App() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {/* Project Card 1 */}
-            <article className="flex flex-col justify-between rounded-xl border border-[#27272a] bg-[#18181b] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-700">
-              <div>
-                <BrowserPreview url="yuridev.pages.dev">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#10b981]" />
-                        <span className="h-2 w-12 rounded bg-zinc-700" />
-                      </div>
-                      <div className="flex gap-1.5">
-                        <span className="h-1.5 w-6 rounded bg-zinc-800" />
-                        <span className="h-1.5 w-6 rounded bg-zinc-800" />
-                      </div>
+            {PROJECTS.map((project) => {
+              const previewUrl =
+                project.previewUrl ||
+                (project.url ? project.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'preview.workers.dev')
+
+              return (
+                <article
+                  key={project.title}
+                  className="flex flex-col justify-between rounded-xl border border-[#27272a] bg-[#18181b] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-700"
+                >
+                  <div>
+                    <BrowserPreview url={previewUrl}>
+                      <ProjectPreviewMockup variant={project.previewVariant} />
+                    </BrowserPreview>
+
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-base font-semibold text-white">{project.title}</h3>
+                      {project.url ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#10b981]/30 bg-[#10b981]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#10b981] transition-colors duration-150 hover:bg-[#10b981]/20"
+                        >
+                          <span>{project.status || 'Live'}</span>
+                          <ArrowUpRightIcon className="h-3 w-3" />
+                        </a>
+                      ) : project.status === 'Live' ? (
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#10b981]/30 bg-[#10b981]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#10b981]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" aria-hidden="true" />
+                          Live
+                        </span>
+                      ) : (
+                        <span className="inline-flex shrink-0 items-center rounded-md border border-[#27272a] bg-[#09090b] px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-400">
+                          {project.status || 'In Progress'}
+                        </span>
+                      )}
                     </div>
-                    <div className="space-y-1.5 pt-1">
-                      <div className="h-2.5 w-3/4 rounded bg-zinc-700" />
-                      <div className="h-2 w-1/2 rounded bg-zinc-800" />
-                    </div>
-                    <div className="grid grid-cols-3 gap-2 pt-1">
-                      <div className="rounded border border-[#27272a] bg-[#18181b] p-2">
-                        <div className="h-1.5 w-6 rounded bg-zinc-700" />
-                        <div className="mt-2 h-2 w-8 rounded bg-zinc-600" />
-                      </div>
-                      <div className="rounded border border-[#10b981]/50 bg-[#18181b] p-2">
-                        <div className="h-1.5 w-8 rounded bg-[#10b981]/70" />
-                        <div className="mt-2 h-2 w-9 rounded bg-zinc-300" />
-                      </div>
-                      <div className="rounded border border-[#27272a] bg-[#18181b] p-2">
-                        <div className="h-1.5 w-7 rounded bg-zinc-700" />
-                        <div className="mt-2 h-2 w-8 rounded bg-zinc-600" />
-                      </div>
-                    </div>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                      {project.description}
+                    </p>
                   </div>
-                </BrowserPreview>
 
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-base font-semibold text-white">
-                    Freelance Portfolio &amp; Rate Card
-                  </h3>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#10b981]/30 bg-[#10b981]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#10b981]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" aria-hidden="true" />
-                    Live
-                  </span>
-                </div>
-
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                  This site — a fast single-page developer portfolio and fixed rate card optimized
-                  for mobile browsers and direct Messenger inquiries.
-                </p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#27272a] pt-4">
-                {['Vite', 'Tailwind', 'Static Deploy'].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-[#27272a] bg-[#09090b] px-2 py-0.5 font-mono text-[11px] text-zinc-300"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
-
-            {/* Project Card 2 (Easy-to-edit slot) */}
-            <article className="flex flex-col justify-between rounded-xl border border-[#27272a] bg-[#18181b] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-700">
-              <div>
-                <BrowserPreview url={secondPreviewUrl}>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="h-2 w-16 rounded bg-zinc-700" />
-                      <div className="h-4 w-14 rounded bg-[#10b981]/20 border border-[#10b981]/40" />
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="space-y-1.5 rounded border border-[#27272a] bg-[#18181b] p-2">
-                        <div className="h-1.5 w-10 rounded bg-zinc-600" />
-                        <div className="h-1.5 w-full rounded bg-zinc-800" />
-                        <div className="h-1.5 w-2/3 rounded bg-zinc-800" />
-                      </div>
-                      <div className="space-y-1.5 rounded border border-[#27272a] bg-[#18181b] p-2">
-                        <div className="h-1.5 w-12 rounded bg-zinc-600" />
-                        <div className="h-1.5 w-full rounded bg-zinc-800" />
-                        <div className="h-1.5 w-3/4 rounded bg-zinc-800" />
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between rounded border border-[#27272a] bg-[#18181b] px-2.5 py-1.5">
-                      <span className="h-1.5 w-20 rounded bg-zinc-700" />
-                      <span className="h-2.5 w-12 rounded bg-[#10b981]" />
-                    </div>
+                  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#27272a] pt-4">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-[#27272a] bg-[#09090b] px-2 py-0.5 font-mono text-[11px] text-zinc-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                </BrowserPreview>
-
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-base font-semibold text-white">{SECOND_PROJECT_TITLE}</h3>
-                  {SECOND_PROJECT_URL ? (
-                    <a
-                      href={SECOND_PROJECT_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#10b981]/30 bg-[#10b981]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#10b981] transition-colors duration-150 hover:bg-[#10b981]/20"
-                    >
-                      <span>Live</span>
-                      <ArrowUpRightIcon className="h-3 w-3" />
-                    </a>
-                  ) : (
-                    <span className="inline-flex shrink-0 items-center rounded-md border border-[#27272a] bg-[#09090b] px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-400">
-                      In Progress
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                  {SECOND_PROJECT_DESCRIPTION}
-                </p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#27272a] pt-4">
-                {SECOND_PROJECT_TAGS.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-[#27272a] bg-[#09090b] px-2 py-0.5 font-mono text-[11px] text-zinc-400"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
+                </article>
+              )
+            })}
           </div>
         </section>
 
@@ -673,8 +678,7 @@ function App() {
                 <dt className="font-medium text-white">Free hosting</dt>
                 <dd className="mt-1 leading-relaxed text-zinc-400">
                   Deployed free on{' '}
-                  <span className="font-mono text-zinc-200">Cloudflare Pages</span>,{' '}
-                  <span className="font-mono text-zinc-200">Vercel</span>, or{' '}
+                  <span className="font-mono text-zinc-200">Cloudflare Pages/Workers</span> or{' '}
                   <span className="font-mono text-zinc-200">GitHub Pages</span>.
                 </dd>
               </div>
